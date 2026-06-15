@@ -1,0 +1,30 @@
+# Python derlenmiş dosyaları ve önbellek
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Sanal Ortam Klasörleri (Poetry veya venv)
+.venv/
+venv/
+ENV/
+
+# Dağıtım / Paketleme dosya ve klasörleri
+build/
+dist/
+*.egg-info/
+
+# IDE ve Editör ayarları
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# İşletim Sistemi Dosya Sistemi Dosyaları
+.DS_Store
+Thumbs.db
+
+# Ortam Değişkenleri (Şifreler vs. içerebilir)
+.env
+
+# Not: poetry.lock dosyasını kütüphane projelerinde tutmak, 
+# geliştirme ortamının herkes için aynı olmasını sağlar, bu yüzden buraya eklemiyoruz.

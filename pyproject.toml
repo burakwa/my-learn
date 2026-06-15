@@ -27,3 +27,9 @@ python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
 addopts = "-v --tb=short"  # -v: detaylı çıktı, --tb=short: hata durumunda kısa hata raporu
+
+[tool.poetry]
+name = "mylearn_project"
+version = "0.1.0"
+
+packages = [{ include = "mylearn" }]
