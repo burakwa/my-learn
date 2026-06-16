@@ -38,3 +38,8 @@ class RegressorMixin:
         y_pred = self.predict(X)
         return r2_score(y, y_pred)
 
+class ClassifierMixin:
+    def score(self,X : Any , y : Any) -> float:
+        """Doğruluk (Accuracy) skorunu hesaplar."""
+        predictions = self.predict(X)
+        return (predictions == y).mean()
