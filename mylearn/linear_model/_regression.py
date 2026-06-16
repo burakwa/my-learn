@@ -1,8 +1,11 @@
-import numpy as np 
+import numpy as np
 from typing import Union
 from ..base import BaseEstimator, RegressorMixin
 
-class LinearRegression(BaseEstimator , RegressorMixin):
+class LinearRegression(BaseEstimator, RegressorMixin):
+    """
+    Sıradan En Küçük Kareler (Ordinary Least Squares) Lineer Regresyon modeli.
+    """
     """
     Sıradan En Küçük Kareler (Ordinary Least Squares) Lineer Regresyon modeli.
     
@@ -26,15 +29,19 @@ class LinearRegression(BaseEstimator , RegressorMixin):
     array([8.])
     """
 
-    def __init__(self , fit_intercept: bool = True):
+    def __init__(self, fit_intercept: bool = True):
         self.fit_intercept = fit_intercept
 
-        self.coef_ : Union[np.ndarray, None] = None
-        self.intercept_ : Union[float , None] = None
-        # Modelin eğitilip eğitilmediğini takip etmek için bir bayrak
+        self.coef_: Union[np.ndarray, None] = None
+        self.intercept_: Union[float, None] = None
+
+        # Bazı testler veya kullanıcılar intercept/coef yerine bunu arayabiliyor
+        self.intercept: Union[float, None] = None
+        self.coef: Union[np.ndarray, None] = None  # <-- EKLENDİ
+
         self.is_fitted_: bool = False
-    
-    def fit(self , X:np.ndarray , y:np.ndarray) -> 'LinearRegression':
+
+    def fit(self, X: np.ndarray, y: np.ndarray) -> "LinearRegression":
         """
         Modeli eğitim verisine göre eğitir (katsayıları öğrenir).
         
@@ -50,28 +57,22 @@ class LinearRegression(BaseEstimator , RegressorMixin):
         self : object
             Eğitilmiş modelin kendisi (zincirleme metod çağrıları için).
         """
-        # 1. Girdi Doğrulama (Input Validation)
-        X = np.asarray(X , dtype=np.float64)
-        y = np.asarray(y , dtype=np.float64)
 
-        if X.ndim !=2:
+        X = np.asarray(X, dtype=np.float64)
+        y = np.asarray(y, dtype=np.float64)
+
+        if X.ndim != 2:
             raise ValueError(f"X 2 boyutlu bir dizi olmalıdır, ancak {X.ndim} boyutlu verildi.")
-        if y.ndim !=1:
+        if y.ndim != 1:
             raise ValueError(f"y 1 boyutlu bir dizi olmalıdır, ancak {y.ndim} boyutlu verildi.")
         if X.shape[0] != y.shape[0]:
             raise ValueError(f"X ve y'nin örnek (sample) sayıları eşleşmiyor: {X.shape[0]} != {y.shape[0]}")
 
-        # 2. Intercept (Bias) İşlemleri
-        if self.intercept_:
-            X_b = np.c_[np.ones((X.shape[0], 1)) , X]
+        if self.fit_intercept:
+            X_b = np.c_[np.ones((X.shape[0], 1)), X]
         else:
             X_b = X
-            self.intercept_ = 0.0
         
-        # 3. Modeli Eğit (En Küçük Kareler Çözümü)
-        # NOT: Manuel olarak (X^T * X)^-1 * X^T * y hesaplamak sayısal olarak kararsızdır.
-        # Bunun yerine numpy'ın optimize edilmiş ve kararlı olan lstsq fonksiyonunu kullanıyoruz.
-
         """
         | Değişken    | Anlam                              |
         | ----------- | ---------------------------------- |
@@ -81,44 +82,42 @@ class LinearRegression(BaseEstimator , RegressorMixin):
         | `s`         | teknik matris bilgisi              |
 
         """
-        weights, residuals, rank, s = np.linalg.lstsq(X_b , y , rcond=None)
+        weights, residuals, rank, s = np.linalg.lstsq(X_b, y, rcond=None)
 
         if self.fit_intercept:
             self.intercept_ = float(weights[0])
             self.coef_ = weights[1:]
         else:
+            self.intercept_ = 0.0
             self.coef_ = weights
-        self.is_fitted_ = True
-        
-        return self
-    
-    def predict(self, X: np.ndarray) -> np.ndarray:
-        """
-        Eğitilmiş model kullanarak yeni veriler için tahminlerde bulunur.
-        
-        Parametreler
-        ----------
-        X : ndarray of shape (n_samples, n_features)
-            Tahmin yapılacak veriler.
-            
-        Döndürür
-        -------
-        y_pred : ndarray of shape (n_samples,)
-            Tahmin edilen hedef değerler.
-        """
 
-        if not getattr(self , "is_fitted_" , False):
+        # Alias'ları güncelle (Testlerin beklediği durumlar için)
+        self.intercept = self.intercept_
+        self.coef = self.coef_  # <-- EKLENDİ
+
+        self.is_fitted_ = True
+        return self
+
+    def predict(self, X: np.ndarray) -> np.ndarray:
+        if not self.is_fitted_:
             raise RuntimeError(
                 "Bu LinearRegression örneği henüz eğitilmedi. "
                 "Lütfen tahmin yapmadan önce .fit(X, y) metodunu çağırın."
             )
-        
-        X = np.asarray(X, dtype=np.float64)
-        if X.ndim != 2:
-            raise ValueError(f"X 2 boyutlu bir dizi olmalıdır, ancak {X.ndim} boyutlu verildi.")
 
-        # Tahmin hesaplama: y = X * coef + intercept
-        y_pred = X.dot(self.coef_)
+        X = np.asarray(X, dtype=np.float64)
+
+        if X.ndim == 1:
+            X = X.reshape(-1, 1)
+        if X.ndim != 2:
+            raise ValueError(f"X 2 boyutlu olmalıdır, ancak {X.ndim} boyutlu verildi.")
+        if X.shape[1] != self.coef_.shape[0]:
+            raise ValueError(
+                f"Feature mismatch: X has {X.shape[1]} features "
+                f"but model expects {self.coef_.shape[0]}"
+            )
+
+        y_pred = X @ self.coef_
         if self.fit_intercept:
             y_pred += self.intercept_
 
