@@ -1,16 +1,25 @@
+from typing import Any, Optional, Union
+
 import numpy as np
-from typing import Optional, Union, Any
+
 from ..base import BaseEstimator, ClassifierMixin
+from ..metrics import CRITERIA
 from ._node import Node
 from ._splitter import find_best_split
-from ..metrics import CRITERIA
 
 # Kullanıcıdan gelen veriyi kabul etmek için tip birleşimi
 ArrayLike = Union[np.ndarray, list]
 
+
 class DecisionTreeClassifier(BaseEstimator, ClassifierMixin):
-    """Karar Ağacı Sınıflandırıcı."""  
-    def __init__(self , max_depth : int = 10 ,  min_samples_split: int = 2,criterion: str = "entropy") -> None:
+    """Karar Ağacı Sınıflandırıcı."""
+
+    def __init__(
+        self,
+        max_depth: int = 10,
+        min_samples_split: int = 2,
+        criterion: str = "entropy",
+    ) -> None:
         """
         | Değişken          | Görevi                     |
         | ----------------- | -------------------------- |
@@ -30,30 +39,37 @@ class DecisionTreeClassifier(BaseEstimator, ClassifierMixin):
         X_arr = np.array(X)
         y_arr = np.array(y)
         if self.criterion not in CRITERIA:
-            raise ValueError(f"Desteklenmeyen kriter: {self.criterion}. Seçenekler: {list(CRITERIA.keys())}")
-        
+            raise ValueError(
+                f"Desteklenmeyen kriter: {self.criterion}. Seçenekler: {list(CRITERIA.keys())}"
+            )
+
         self.n_classes = len(np.unique(y_arr))
         self.root = self._grow_tree(X_arr, y_arr)
         return self
+
     def _grow_tree(self, X: np.ndarray, y: np.ndarray, depth: int = 0) -> Node:
         n_samples, n_feats = X.shape
         n_labels = len(np.unique(y))
-        if (depth >= self.max_depth or n_labels == 1 or n_samples < self.min_samples_split):
+        if (
+            depth >= self.max_depth
+            or n_labels == 1
+            or n_samples < self.min_samples_split
+        ):
             return Node(value=self._most_common_label(y))
-        
+
         # En iyi bölünmeyi bul
-        feat_idxs = range(n_feats) 
+        feat_idxs = range(n_feats)
         best_feature, best_thresh, best_gain = find_best_split(
             X, y, feat_idxs, self.criterion
         )
 
         if best_feature is None or best_gain == 0:
             return Node(value=self._most_common_label(y))
-        
+
         # Dalları oluştur
         left_idxs = X[:, best_feature] <= best_thresh
         right_idxs = ~left_idxs
-        
+
         left = self._grow_tree(X[left_idxs, :], y[left_idxs], depth + 1)
         right = self._grow_tree(X[right_idxs, :], y[right_idxs], depth + 1)
 
@@ -74,7 +90,3 @@ class DecisionTreeClassifier(BaseEstimator, ClassifierMixin):
         if x[node.feature] <= node.threshold:
             return self._traverse_tree(x, node.left)
         return self._traverse_tree(x, node.right)
-
-
-
-        

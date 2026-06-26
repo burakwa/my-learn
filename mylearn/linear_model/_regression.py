@@ -1,11 +1,15 @@
-import numpy as np
 from typing import Union
+
+import numpy as np
+
 from ..base import BaseEstimator, RegressorMixin
+
 
 class LinearRegression(BaseEstimator, RegressorMixin):
     """
     Sıradan En Küçük Kareler (Ordinary Least Squares) Lineer Regresyon modeli.
     """
+
     """
     Sıradan En Küçük Kareler (Ordinary Least Squares) Lineer Regresyon modeli.
     
@@ -44,14 +48,14 @@ class LinearRegression(BaseEstimator, RegressorMixin):
     def fit(self, X: np.ndarray, y: np.ndarray) -> "LinearRegression":
         """
         Modeli eğitim verisine göre eğitir (katsayıları öğrenir).
-        
+
         Parametreler
         ----------
         X : ndarray of shape (n_samples, n_features)
             Eğitim verisi.
         y : ndarray of shape (n_samples,)
             Hedef değerler.
-            
+
         Döndürür
         -------
         self : object
@@ -62,17 +66,23 @@ class LinearRegression(BaseEstimator, RegressorMixin):
         y = np.asarray(y, dtype=np.float64)
 
         if X.ndim != 2:
-            raise ValueError(f"X 2 boyutlu bir dizi olmalıdır, ancak {X.ndim} boyutlu verildi.")
+            raise ValueError(
+                f"X 2 boyutlu bir dizi olmalıdır, ancak {X.ndim} boyutlu verildi."
+            )
         if y.ndim != 1:
-            raise ValueError(f"y 1 boyutlu bir dizi olmalıdır, ancak {y.ndim} boyutlu verildi.")
+            raise ValueError(
+                f"y 1 boyutlu bir dizi olmalıdır, ancak {y.ndim} boyutlu verildi."
+            )
         if X.shape[0] != y.shape[0]:
-            raise ValueError(f"X ve y'nin örnek (sample) sayıları eşleşmiyor: {X.shape[0]} != {y.shape[0]}")
+            raise ValueError(
+                f"X ve y'nin örnek (sample) sayıları eşleşmiyor: {X.shape[0]} != {y.shape[0]}"
+            )
 
         if self.fit_intercept:
             X_b = np.c_[np.ones((X.shape[0], 1)), X]
         else:
             X_b = X
-        
+
         """
         | Değişken    | Anlam                              |
         | ----------- | ---------------------------------- |

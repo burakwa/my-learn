@@ -17,7 +17,8 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
-    "pytest (>=9.1.0,<10.0.0)"
+    "pytest (>=9.1.0,<10.0.0)",
+    "ruff (>=0.15.20,<0.16.0)"
 ]
 
 [tool.pytest.ini_options]
@@ -32,3 +33,27 @@ name = "mylearn_project"
 version = "0.1.0"
 
 packages = [{ include = "mylearn" }]
+
+[tool.ruff]
+# Kodun taranacağı hedef Python sürümü
+target-version = "py310"
+# Bir satırın maksimum uzunluğu (Black standardı 88'dir)
+line-length = 88
+
+[tool.ruff.lint]
+# Aktif edilecek kural grupları
+select = [
+    "E",   # pycodestyle hataları
+    "W",   # pycodestyle uyarıları
+    "F",   # Pyflakes (kullanılmayan değişkenler, importlar vb.)
+    "I",   # isort (importların alfabetik ve düzenli sıralanması)
+    "B",   # flake8-bugbear (olası mantık hataları ve buglar)
+    "C90", # McCabe komplekslik analizi (kodun çok karmaşık olmasını engeller)
+]
+
+# Görmezden gelinecek kurallar (Gerekirse buraya kural kodları yazılabilir)
+ignore = []
+
+[tool.ruff.lint.mccabe]
+# Fonksiyonların karmaşıklık sınırı (10 idealdir, üstü uyarı verir)
+max-complexity = 10
