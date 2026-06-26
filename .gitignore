@@ -3,6 +3,21 @@ __pycache__/
 *.py[cod]
 *$py.class
 
+# Test ve Kapsama Raporları
+.pytest_cache/
+.htmlcov/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.lcov
+nosetests.xml
+pylintrc
+
+# Log Dosyaları
+*.log
+local_settings.py
+
 # Sanal Ortam Klasörleri (Poetry veya venv)
 .venv/
 venv/
