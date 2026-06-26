@@ -30,7 +30,7 @@ Bu projeyi kendi makinenizde incelemek veya geliştirmeye katkıda bulunmak iste
 
 1. Depoyu klonlayın:
    ```bash
-   git clone https://github.com/kullanici_adiniz/mylearn-project.git
+   git clone https://github.com/burakwa/my-learn.git
    cd mylearn-project
    ```
 2. Gerkli Kütüphaneleri Yükleyin 
