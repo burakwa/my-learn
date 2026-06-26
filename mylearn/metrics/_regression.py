@@ -19,7 +19,7 @@ def r2_score(y_true : np.ndarray , y_pred : np.ndarray) -> float:
 
     y_true = np.asarray(y_true , dtype=np.float64)
     y_pred = np.asarray(y_pred , dtype=np.float64)
-
+    
     
     #Residual Sum of Squares
     ss_res = np.sum((y_true - y_pred) **2)
