@@ -1,8 +1,12 @@
-from typing import Any, Dict
+from typing import Any, Dict, Union
+
+import numpy as np
 
 """
 Tüm tahmin edici (estimator) sınıfları için temel sınıf.
 """
+
+ArrayLike = Union[np.ndarray, list, tuple]
 
 
 class BaseEstimator:
