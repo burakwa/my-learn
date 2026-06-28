@@ -21,7 +21,7 @@ Kütüphane aktif olarak büyümektedir. Şu an bulunan ve testleri yazılmış 
 - K-En Yakın Komşu (k-NN)
 - Karar ağaçları (decision tree) : https://medium.com/@burakkilnnc/detaylar%C4%B1yla-decisiontreeclassifier-nedir-nas%C4%B1l-kullan%C4%B1l%C4%B1r-6a481615f0e0
 - Lojistik regresyon
-- Lasso Regresyon
+- Lasso Regresyon : https://medium.com/@burakkilnnc/detaylar%C4%B1yla-lasso-regresyon-nedir-ve-nas%C4%B1l-%C3%A7al%C4%B1%C5%9F%C4%B1r-245972715e21
 
 *(Yeni algoritmalar ve modüller eklendikçe bu liste güncellenecektir.)*
 
