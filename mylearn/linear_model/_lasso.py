@@ -35,8 +35,6 @@ class Lasso(BaseEstimator, RegressorMixin):
         self.learning_rate = learning_rate
         self.n_iters = n_iters
         self.tol = tol
-        self.coef_: Optional[NDArray] = None
-        self.intercept_: Optional[float] = None
 
         # Öğrenilen Parametreler (State) - Fit öncesi None olmalı
         self.coef_: Optional[NDArray[np.float64]] = None
